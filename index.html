@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veg Circle — Pure by Nature</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --leaf: #2D5016;
+    --leaf-light: #4A7A26;
+    --leaf-pale: #EEF4E6;
+    --leaf-mid: #C8DFB0;
+    --cream: #FAF8F3;
+    --earth: #3D2B1F;
+    --earth-light: #6B4A38;
+    --stone: #8A8070;
+    --stone-light: #C8C0B4;
+    --stone-pale: #F0EDE8;
+    --accent: #D4711A;
+    --accent-pale: #FAF0E6;
+    --white: #FFFFFF;
+    --text-primary: #1A1A18;
+    --text-secondary: #5A5852;
+    --text-muted: #9A9488;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--leaf);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, background 0.3s, width 0.3s, height 0.3s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--leaf);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, border-color 0.3s, width 0.3s, height 0.3s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.5s, padding 0.4s, backdrop-filter 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(250, 248, 243, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(45,80,22,0.1);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--leaf);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    width: 20px; height: 20px;
+    border: 2.5px solid var(--cream);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--leaf);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 100%;
+    height: 1px; background: var(--leaf);
+    transition: right 0.3s;
+  }
+  .nav-links a:hover { color: var(--leaf); }
+  .nav-links a:hover::after { right: 0; }
+  .nav-cta {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--leaf);
+    padding: 0.55rem 1.4rem;
+    border-radius: 2rem;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--leaf-light); transform: translateY(-1px); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 6rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.9s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 5.5vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--earth);
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--leaf);
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+  .btn-primary {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    color: var(--white); background: var(--leaf);
+    padding: 0.9rem 2rem;
+    border-radius: 3rem;
+    transition: all 0.3s;
+    border: 1.5px solid var(--leaf);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--leaf);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(45,80,22,0.2);
+  }
+  .btn-ghost {
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--leaf); }
+  .btn-ghost .arrow {
+    width: 28px; height: 28px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem;
+    transition: transform 0.3s;
+  }
+  .btn-ghost:hover .arrow { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    background: var(--leaf-pale);
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 40% 40%, var(--leaf-mid), var(--leaf-pale) 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 6s ease-in-out infinite;
+  }
+  .hero-leaf-svg {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55%;
+    opacity: 0.08;
+    animation: spin 80s linear infinite;
+  }
+  .hero-stat-card {
+    position: absolute;
+    background: var(--white);
+    border-radius: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    box-shadow: 0 4px 32px rgba(45,80,22,0.08);
+    opacity: 0; transform: translateY(20px);
+    animation: fadeUp 0.8s forwards;
+  }
+  .stat-card-1 { bottom: 30%; right: 8%; animation-delay: 1.1s; }
+  .stat-card-2 { top: 28%; left: 8%; animation-delay: 1.3s; }
+  .stat-card-3 { bottom: 12%; left: 12%; animation-delay: 1.5s; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--leaf); line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .stat-label {
+    font-size: 0.72rem; font-weight: 400;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center;
+    gap: 8px; z-index: 3;
+    opacity: 0; animation: fadeUp 1s 1.5s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--leaf), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.05); } }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes scrollPulse { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes slideIn { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes countUp { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Section shared */
+  section { padding: 7rem 4rem; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--leaf);
+    background: var(--leaf-pale);
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--earth);
+  }
+  .section-title em { font-style: italic; color: var(--leaf); }
+
+  /* Marquee strip */
+  .marquee-strip {
+    background: var(--leaf);
+    padding: 1rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marqueeScroll 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track span {
+    font-size: 0.75rem; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--leaf-mid);
+    flex-shrink: 0;
+  }
+  .marquee-track .dot {
+    width: 5px; height: 5px;
+    background: var(--leaf-mid);
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    opacity: 0.5;
+  }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* About / Mission */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    align-items: center;
+    background: var(--white);
+  }
+  .about-visual {
+    position: relative;
+    height: 520px;
+  }
+  .about-img-primary {
+    position: absolute;
+    width: 78%; height: 80%;
+    bottom: 0; left: 0;
+    background: linear-gradient(135deg, var(--leaf-pale), var(--leaf-mid));
+    border-radius: 2rem;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-secondary {
+    position: absolute;
+    width: 50%; height: 48%;
+    top: 0; right: 0;
+    background: var(--leaf-pale);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border: 4px solid var(--white);
+  }
+  .about-badge {
+    position: absolute;
+    bottom: 3rem; right: 0;
+    background: var(--earth);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    z-index: 2;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 600;
+    line-height: 1;
+  }
+  .about-badge-text { font-size: 0.72rem; color: rgba(255,255,255,0.6); letter-spacing: 0.05em; margin-top: 2px; }
+  .about-content { padding-right: 2rem; }
+  .about-body {
+    font-size: 1.05rem; line-height: 1.85;
+    color: var(--text-secondary); font-weight: 300;
+    margin: 1.5rem 0 2rem;
+  }
+  .about-body strong { color: var(--earth); font-weight: 500; }
+  .about-pillars {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .pillar {
+    padding: 1.2rem;
+    border: 1px solid var(--leaf-mid);
+    border-radius: 1rem;
+    transition: all 0.3s;
+  }
+  .pillar:hover {
+    background: var(--leaf-pale);
+    border-color: var(--leaf);
+    transform: translateY(-3px);
+  }
+  .pillar-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .pillar-name { font-size: 0.82rem; font-weight: 500; color: var(--earth); letter-spacing: 0.02em; }
+  .pillar-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+
+  /* Leaf SVG illustration placeholders */
+  .leaf-art {
+    width: 60%;
+    opacity: 0.25;
+  }
+
+  /* What We Do */
+  .services-section { background: var(--cream); }
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: end;
+    margin-bottom: 4rem;
+  }
+  .services-intro {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--text-secondary); font-weight: 300;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    border: 1px solid transparent;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--leaf-pale);
+    transition: background 0.4s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(45,80,22,0.1);
+    border-color: var(--leaf-mid);
+  }
+  .service-card:hover::before { background: var(--leaf); }
+  .service-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: var(--leaf-pale);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .service-card:hover .service-number { color: var(--leaf-mid); }
+  .service-title {
+    font-size: 1.05rem; font-weight: 500;
+    color: var(--earth); margin-bottom: 0.6rem;
+  }
+  .service-desc {
+    font-size: 0.88rem; line-height: 1.75;
+    color: var(--text-secondary); font-weight: 300;
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.2rem;
+  }
+  .service-tag {
+    font-size: 0.7rem; font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--leaf);
+    background: var(--leaf-pale);
+    padding: 0.25rem 0.7rem;
+    border-radius: 2rem;
+  }
+
+  /* Featured Restaurants */
+  .restaurants-section {
+    background: var(--earth);
+    color: var(--white);
+  }
+  .restaurants-section .section-tag {
+    color: var(--leaf-mid); background: rgba(200,223,176,0.15);
+  }
+  .restaurants-section .section-title { color: var(--white); }
+  .restaurants-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .view-all-link {
+    font-size: 0.78rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; color: var(--leaf-mid);
+    display: flex; align-items: center; gap: 8px;
+    transition: gap 0.3s;
+  }
+  .view-all-link:hover { gap: 14px; }
+  .restaurants-scroll {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+  }
+  .restaurant-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 1.2rem;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .restaurant-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-4px);
+    border-color: rgba(200,223,176,0.3);
+  }
+  .restaurant-img {
+    height: 160px;
+    background: linear-gradient(135deg, var(--leaf) 0%, #1A3A0A 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .restaurant-img::before {
+    content: attr(data-emoji);
+    font-size: 3rem;
+    position: absolute;
+    opacity: 0.3;
+  }
+  .restaurant-img::after {
+    content: attr(data-letter);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem; font-weight: 600;
+    color: rgba(255,255,255,0.15);
+    position: absolute;
+  }
+  .rest-badge {
+    position: absolute; top: 0.7rem; right: 0.7rem;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.62rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.25rem 0.6rem; border-radius: 2rem;
+  }
+  .restaurant-info { padding: 1.2rem; }
+  .restaurant-name {
+    font-size: 0.95rem; font-weight: 500;
+    color: var(--white); margin-bottom: 0.2rem;
+  }
+  .restaurant-loc {
+    font-size: 0.75rem; color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 4px;
+    margin-bottom: 0.8rem;
+  }
+  .restaurant-story {
+    font-size: 0.78rem; line-height: 1.6;
+    color: rgba(255,255,255,0.5); font-weight: 300;
+  }
+  .restaurant-stars {
+    display: flex; gap: 2px; margin-top: 0.7rem;
+  }
+  .star { color: var(--accent); font-size: 0.7rem; }
+
+  /* Founders / People */
+  .founders-section { background: var(--stone-pale); }
+  .founders-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .founder-card {
+    background: var(--white);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .founder-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0; height: 0;
+    background: var(--leaf-pale);
+    transition: height 0.4s;
+    z-index: 0;
+  }
+  .founder-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(45,80,22,0.1); }
+  .founder-card:hover::after { height: 100%; }
+  .founder-card > * { position: relative; z-index: 1; }
+  .founder-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--white);
+    position: relative;
+  }
+  .founder-avatar::after {
+    content: '';
+    position: absolute; inset: -3px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    background: linear-gradient(135deg, var(--leaf), var(--accent)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+  }
+  .founder-name {
+    font-size: 1rem; font-weight: 500;
+    color: var(--earth); margin-bottom: 0.2rem;
+  }
+  .founder-title {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--leaf); margin-bottom: 0.8rem;
+  }
+  .founder-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem; font-style: italic;
+    line-height: 1.65; color: var(--text-secondary);
+  }
+  .founder-badge {
+    display: inline-block; margin-top: 1rem;
+    font-size: 0.65rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--leaf); background: var(--leaf-pale);
+    padding: 0.2rem 0.7rem; border-radius: 2rem;
+  }
+
+  /* Pure Kitchen Keepers */
+  .kitchens-section {
+    background: var(--white);
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 5rem; align-items: center;
+    padding: 7rem 4rem;
+  }
+  .kitchen-content { }
+  .kitchen-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+  .kitchen-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem;
+    border-radius: 1rem;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .kitchen-item:hover {
+    background: var(--leaf-pale);
+    border-color: var(--leaf-mid);
+    transform: translateX(6px);
+  }
+  .kitchen-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--leaf-pale);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    transition: background 0.3s;
+  }
+  .kitchen-item:hover .kitchen-icon { background: var(--leaf-mid); }
+  .kitchen-item-title { font-size: 0.9rem; font-weight: 500; color: var(--earth); margin-bottom: 2px; }
+  .kitchen-item-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+  .kitchen-visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1rem;
+    height: 400px;
+  }
+  .kitchen-tile {
+    border-radius: 1.2rem;
+    background: var(--leaf-pale);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+  .kitchen-tile:hover { transform: scale(0.97); }
+  .kitchen-tile.tall { grid-row: span 2; }
+  .kitchen-tile-label {
+    position: absolute; bottom: 0.8rem; left: 0.8rem;
+    font-size: 0.68rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--leaf); background: var(--white);
+    padding: 0.2rem 0.6rem; border-radius: 2rem;
+  }
+  .tile-emoji { font-size: 2.5rem; opacity: 0.35; }
+
+  /* Media — Videos & Podcasts */
+  .media-section { background: var(--cream); }
+  .media-tabs {
+    display: flex; gap: 0.5rem;
+    margin: 2rem 0 2.5rem;
+    background: var(--stone-pale);
+    padding: 0.3rem;
+    border-radius: 3rem;
+    width: fit-content;
+  }
+  .tab-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.8rem; font-weight: 400;
+    letter-spacing: 0.06em;
+    border: none; cursor: pointer;
+    border-radius: 3rem;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--leaf);
+    color: var(--white);
+    font-weight: 500;
+  }
+  .media-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .media-card {
+    border-radius: 1.2rem;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--stone-pale);
+    transition: all 0.4s;
+  }
+  .media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.08);
+    border-color: var(--leaf-mid);
+  }
+  .media-thumb {
+    height: 175px;
+    background: linear-gradient(135deg, #2D5016, #4A7A26);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .media-thumb::before {
+    content: attr(data-num);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300;
+    color: rgba(255,255,255,0.07);
+    position: absolute;
+  }
+  .play-btn {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(4px);
+    transition: all 0.3s;
+    position: relative; z-index: 1;
+  }
+  .play-btn::after {
+    content: '';
+    border-left: 16px solid var(--white);
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    margin-left: 4px;
+  }
+  .media-card:hover .play-btn {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    transform: scale(1.1);
+  }
+  .media-type-badge {
+    position: absolute; top: 0.7rem; left: 0.7rem;
+    font-size: 0.6rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--white); background: rgba(0,0,0,0.4);
+    padding: 0.2rem 0.6rem; border-radius: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .media-duration {
+    position: absolute; bottom: 0.7rem; right: 0.7rem;
+    font-size: 0.68rem; color: rgba(255,255,255,0.7);
+    background: rgba(0,0,0,0.4); padding: 0.15rem 0.5rem; border-radius: 2rem;
+    backdrop-filter: blur(4px);
+  }
+  .media-body { padding: 1.2rem; }
+  .media-title {
+    font-size: 0.92rem; font-weight: 500;
+    color: var(--earth); line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+  .media-meta {
+    font-size: 0.72rem; color: var(--text-muted);
+    display: flex; gap: 0.8rem; align-items: center;
+  }
+  .media-meta-dot { width: 3px; height: 3px; background: var(--stone-light); border-radius: 50%; }
+
+  /* Why We Exist */
+  .manifesto-section {
+    background: var(--leaf);
+    color: var(--white);
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .manifesto-section::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30rem; font-weight: 600;
+    color: rgba(255,255,255,0.04);
+    top: -5rem; left: -2rem;
+    line-height: 1;
+  }
+  .manifesto-section .section-tag { color: var(--leaf-mid); background: rgba(200,223,176,0.15); }
+  .manifesto-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.4; max-width: 800px; margin: 1.5rem auto 2.5rem;
+    color: var(--white);
+  }
+  .manifesto-body {
+    font-size: 1rem; font-weight: 300; line-height: 1.85;
+    color: rgba(255,255,255,0.65);
+    max-width: 640px; margin: 0 auto 3rem;
+  }
+  .manifesto-stats {
+    display: flex; justify-content: center; gap: 5rem;
+    margin-top: 3.5rem; padding-top: 3rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .manifesto-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 400;
+    color: var(--white); line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .manifesto-stat-label {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* Social */
+  .social-section { background: var(--stone-pale); }
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .social-card {
+    aspect-ratio: 1;
+    border-radius: 1.2rem;
+    background: var(--leaf-pale);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: all 0.4s;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .social-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--leaf);
+    transform: translateY(100%);
+    transition: transform 0.4s;
+  }
+  .social-card:hover::before { transform: translateY(0); }
+  .social-card:hover { border-color: var(--leaf); }
+  .social-icon { font-size: 2rem; position: relative; z-index: 1; transition: transform 0.4s; }
+  .social-card:hover .social-icon { transform: scale(1.2); }
+  .social-name {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--earth); position: relative; z-index: 1;
+    transition: color 0.3s;
+  }
+  .social-card:hover .social-name { color: var(--white); }
+  .social-count { font-size: 0.7rem; color: var(--text-muted); position: relative; z-index: 1; transition: color 0.3s; }
+  .social-card:hover .social-count { color: rgba(255,255,255,0.6); }
+
+  /* Newsletter */
+  .newsletter-section {
+    background: var(--white);
+    padding: 5rem 4rem;
+    text-align: center;
+  }
+  .newsletter-inner {
+    max-width: 560px; margin: 0 auto;
+  }
+  .newsletter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    color: var(--earth); margin-bottom: 0.8rem;
+    line-height: 1.15;
+  }
+  .newsletter-title em { font-style: italic; color: var(--leaf); }
+  .newsletter-desc {
+    font-size: 0.9rem; color: var(--text-muted); font-weight: 300;
+    margin-bottom: 2rem; line-height: 1.7;
+  }
+  .newsletter-form {
+    display: flex; gap: 0.8rem;
+    background: var(--stone-pale);
+    padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+    border-radius: 3rem;
+    border: 1px solid var(--stone-light);
+    transition: border-color 0.3s;
+  }
+  .newsletter-form:focus-within { border-color: var(--leaf); }
+  .newsletter-input {
+    flex: 1; border: none; background: transparent;
+    font-family: inherit; font-size: 0.9rem;
+    color: var(--text-primary); outline: none;
+  }
+  .newsletter-input::placeholder { color: var(--text-muted); }
+  .newsletter-btn {
+    font-family: inherit;
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--white); background: var(--leaf);
+    border: none; cursor: pointer;
+    padding: 0.7rem 1.5rem; border-radius: 2rem;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--leaf-light); }
+
+  /* Footer */
+  footer {
+    background: var(--earth);
+    color: var(--white);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand { }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1rem;
+  }
+  .footer-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--leaf);
+    border-radius: 50%;
+    position: relative;
+  }
+  .footer-logo-mark::after {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .footer-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    color: var(--white);
+  }
+  .footer-tagline {
+    font-size: 0.82rem; line-height: 1.7;
+    color: rgba(255,255,255,0.4); font-weight: 300;
+    max-width: 220px;
+  }
+  .footer-col-title {
+    font-size: 0.7rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 1.2rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.5);
+    text-decoration: none; transition: color 0.3s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--leaf-mid); }
+  .footer-bottom {
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+  .footer-social { display: flex; gap: 1rem; }
+  .footer-social a {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; text-decoration: none;
+    color: rgba(255,255,255,0.4);
+    transition: all 0.3s;
+  }
+  .footer-social a:hover {
+    background: var(--leaf);
+    border-color: var(--leaf);
+    color: var(--white);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0; transform: translateX(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0; transform: translateX(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Hover link underline effect */
+  a { cursor: none; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 350px; order: -1; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-visual { height: 350px; margin-bottom: 2rem; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .services-header { grid-template-columns: 1fr; }
+    .restaurants-scroll { grid-template-columns: 1fr 1fr; }
+    .founders-grid { grid-template-columns: 1fr 1fr; }
+    .kitchens-section { grid-template-columns: 1fr; }
+    .media-grid { grid-template-columns: 1fr 1fr; }
+    .social-grid { grid-template-columns: 1fr 1fr; }
+    .manifesto-stats { gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Veg Circle</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#restaurants">Restaurants</a></li>
+    <li><a href="#founders">People</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#manifesto">Why Us</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Join the Circle</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Est. 2019 · Celebrating Pure Food Culture</p>
+    <h1 class="hero-title">Where <em>Green</em><br>Becomes<br>a Story</h1>
+    <p class="hero-desc">We spotlight the founders, kitchens, and communities turning vegetarian food into culture — through film, podcast, and living history.</p>
+    <div class="hero-actions">
+      <a href="#restaurants" class="btn-primary">Explore Restaurants</a>
+      <a href="#media" class="btn-ghost"><span>Watch Our Stories</span><span class="arrow">›</span></a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-orb"></div>
+    <svg class="hero-leaf-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 10 C130 10 180 40 180 100 C180 160 130 190 100 190 C70 190 20 160 20 100 C20 40 70 10 100 10 Z" stroke="#2D5016" stroke-width="2" fill="none"/>
+      <path d="M100 10 L100 190" stroke="#2D5016" stroke-width="1"/>
+      <path d="M100 50 C115 60 130 75 140 100" stroke="#2D5016" stroke-width="1" fill="none"/>
+      <path d="M100 80 C115 88 125 95 130 110" stroke="#2D5016" stroke-width="1" fill="none"/>
+      <path d="M100 50 C85 60 70 75 60 100" stroke="#2D5016" stroke-width="1" fill="none"/>
+      <path d="M100 80 C85 88 75 95 70 110" stroke="#2D5016" stroke-width="1" fill="none"/>
+    </svg>
+    <div class="hero-stat-card stat-card-1">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Restaurants Featured</div>
+    </div>
+    <div class="hero-stat-card stat-card-2">
+      <div class="stat-num">48</div>
+      <div class="stat-label">Stories Published</div>
+    </div>
+    <div class="hero-stat-card stat-card-3">
+      <div class="stat-num">1.2M</div>
+      <div class="stat-label">Community Reach</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>Pure Vegetarian</span><span class="dot"></span>
+    <span>Separate Kitchens</span><span class="dot"></span>
+    <span>Founders' Stories</span><span class="dot"></span>
+    <span>Food Documentaries</span><span class="dot"></span>
+    <span>Green Culture</span><span class="dot"></span>
+    <span>Podcast Series</span><span class="dot"></span>
+    <span>Restaurant Heritage</span><span class="dot"></span>
+    <span>Pure Vegetarian</span><span class="dot"></span>
+    <span>Separate Kitchens</span><span class="dot"></span>
+    <span>Founders' Stories</span><span class="dot"></span>
+    <span>Food Documentaries</span><span class="dot"></span>
+    <span>Green Culture</span><span class="dot"></span>
+    <span>Podcast Series</span><span class="dot"></span>
+    <span>Restaurant Heritage</span><span class="dot"></span>
+  </div>
+</div>
+
+<!-- About -->
+<section class="about-section" id="about">
+  <div class="about-visual reveal-left">
+    <div class="about-img-primary">
+      <svg width="70%" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="85" stroke="#2D5016" stroke-width="1.5" stroke-dasharray="8 6"/>
+        <circle cx="100" cy="100" r="60" fill="rgba(45,80,22,0.08)"/>
+        <path d="M100 40 C115 55 135 70 140 100 C135 130 115 145 100 160 C85 145 65 130 60 100 C65 70 85 55 100 40 Z" fill="rgba(45,80,22,0.2)" stroke="#4A7A26" stroke-width="1"/>
+        <line x1="100" y1="40" x2="100" y2="160" stroke="#2D5016" stroke-width="0.8" opacity="0.5"/>
+        <line x1="100" y1="70" x2="130" y2="95" stroke="#2D5016" stroke-width="0.8" opacity="0.4"/>
+        <line x1="100" y1="90" x2="125" y2="108" stroke="#2D5016" stroke-width="0.8" opacity="0.4"/>
+        <line x1="100" y1="70" x2="70" y2="95" stroke="#2D5016" stroke-width="0.8" opacity="0.4"/>
+        <line x1="100" y1="90" x2="75" y2="108" stroke="#2D5016" stroke-width="0.8" opacity="0.4"/>
+        <circle cx="100" cy="100" r="8" fill="#2D5016" opacity="0.5"/>
+        <circle cx="100" cy="100" r="4" fill="#2D5016"/>
+      </svg>
+    </div>
+    <div class="about-img-secondary">
+      <svg width="65%" viewBox="0 0 160 160" fill="none">
+        <rect x="20" y="20" width="120" height="120" rx="12" stroke="#4A7A26" stroke-width="1.5" fill="rgba(45,80,22,0.05)"/>
+        <text x="80" y="92" text-anchor="middle" font-family="Cormorant Garamond" font-size="52" font-weight="300" fill="rgba(45,80,22,0.4)">VC</text>
+      </svg>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">5 Yrs</div>
+      <div class="about-badge-text">Celebrating Pure Food</div>
+    </div>
+  </div>
+  <div class="about-content reveal-right">
+    <span class="section-tag">Our Mission</span>
+    <h2 class="section-title">More than food —<br>a <em>movement</em></h2>
+    <p class="about-body">
+      Veg Circle was born from a simple belief: <strong>vegetarian food has a story worth telling.</strong> Not just recipes — but the passion of founders who built institutions, the dedication of families who kept their kitchens separate for generations, and the communities that keep this culture alive.
+    </p>
+    <p class="about-body">
+      We celebrate the <strong>heritage, the conviction, and the craft</strong> behind India's most beloved pure-veg restaurants — through cinematic stories, honest conversations, and social media that inspires.
+    </p>
+    <div class="about-pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🎥</div>
+        <div class="pillar-name">Video Stories</div>
+        <div class="pillar-desc">Documentary-style films on restaurants and founders</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🎙️</div>
+        <div class="pillar-name">Podcast Series</div>
+        <div class="pillar-desc">Deep conversations with the people behind the food</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌿</div>
+        <div class="pillar-name">Pure Kitchen</div>
+        <div class="pillar-desc">Celebrating separate veg kitchens & their keepers</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">📖</div>
+        <div class="pillar-name">Living History</div>
+        <div class="pillar-desc">Documenting why these spaces came to exist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What We Do -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div class="reveal">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">How we bring<br><em>stories</em> to life</h2>
+    </div>
+    <p class="services-intro reveal">We don't just post content — we produce cultural documentation. Every piece we create is rooted in truth, care, and a deep respect for those who chose a greener path.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" style="transition-delay: 0.0s">
+      <div class="service-number">01</div>
+      <div class="service-title">Restaurant Spotlights</div>
+      <div class="service-desc">Cinematic short films that capture the soul of pure-veg restaurants — their kitchen rituals, their legacy dishes, and the families behind the doors.</div>
+      <div class="service-tags"><span class="service-tag">Video</span><span class="service-tag">Instagram</span><span class="service-tag">YouTube</span></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay: 0.12s">
+      <div class="service-number">02</div>
+      <div class="service-title">Founder Portraits</div>
+      <div class="service-desc">Long-form podcasts and interview series exploring why these entrepreneurs chose vegetarianism as a founding principle — not just a menu choice.</div>
+      <div class="service-tags"><span class="service-tag">Podcast</span><span class="service-tag">Spotify</span><span class="service-tag">Apple</span></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay: 0.24s">
+      <div class="service-number">03</div>
+      <div class="service-title">Kitchen Keeper Series</div>
+      <div class="service-desc">Celebrating the unsung heroes — chefs, owners, families — who maintain completely separate kitchens as an act of commitment and faith.</div>
+      <div class="service-tags"><span class="service-tag">Reels</span><span class="service-tag">Stories</span></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay: 0.0s">
+      <div class="service-number">04</div>
+      <div class="service-title">Heritage Documentation</div>
+      <div class="service-desc">Archiving the history of iconic pure-veg establishments — when they opened, who started them, and how they shaped the communities around them.</div>
+      <div class="service-tags"><span class="service-tag">Blog</span><span class="service-tag">Newsletter</span></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay: 0.12s">
+      <div class="service-number">05</div>
+      <div class="service-title">Social Campaigns</div>
+      <div class="service-desc">High-engagement social media campaigns that celebrate vegetarian food culture — challenges, recipes, and community moments that go viral with intention.</div>
+      <div class="service-tags"><span class="service-tag">Instagram</span><span class="service-tag">Twitter/X</span></div>
+    </div>
+    <div class="service-card reveal" style="transition-delay: 0.24s">
+      <div class="service-number">06</div>
+      <div class="service-title">Community Events</div>
+      <div class="service-desc">Curated food walks, tasting evenings, and live podcast recordings that bring the Veg Circle community together in the real world.</div>
+      <div class="service-tags"><span class="service-tag">IRL</span><span class="service-tag">Bengaluru</span><span class="service-tag">Mumbai</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Restaurants -->
+<section class="restaurants-section" id="restaurants">
+  <div class="restaurants-header">
+    <div class="reveal">
+      <span class="section-tag">Featured Places</span>
+      <h2 class="section-title">Restaurants<br>we've <em>celebrated</em></h2>
+    </div>
+    <a href="#" class="view-all-link reveal">View All Restaurants →</a>
+  </div>
+  <div class="restaurants-scroll">
+    <div class="restaurant-card reveal" style="transition-delay: 0.0s">
+      <div class="restaurant-img" data-letter="S">
+        <span class="rest-badge">Featured</span>
+      </div>
+      <div class="restaurant-info">
+        <div class="restaurant-name">Shri Thaker Bhojanalay</div>
+        <div class="restaurant-loc">📍 Mumbai, since 1945</div>
+        <div class="restaurant-story">A 79-year-old institution running a strict pure-veg Gujarati thali — family recipes unchanged across four generations.</div>
+        <div class="restaurant-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+    <div class="restaurant-card reveal" style="transition-delay: 0.1s">
+      <div class="restaurant-img" data-letter="V" style="background: linear-gradient(135deg, #3D6B20, #255010);">
+        <span class="rest-badge">Podcast</span>
+      </div>
+      <div class="restaurant-info">
+        <div class="restaurant-name">Vidyarthi Bhavan</div>
+        <div class="restaurant-loc">📍 Bengaluru, since 1943</div>
+        <div class="restaurant-story">The legendary masala dosa haven — a temple of pure-veg South Indian breakfast culture for eight decades.</div>
+        <div class="restaurant-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+    <div class="restaurant-card reveal" style="transition-delay: 0.2s">
+      <div class="restaurant-img" data-letter="R" style="background: linear-gradient(135deg, #1A4A3A, #0F2E24);">
+        <span class="rest-badge">New Story</span>
+      </div>
+      <div class="restaurant-info">
+        <div class="restaurant-name">Ram Ashraya</div>
+        <div class="restaurant-loc">📍 Mumbai, since 1930</div>
+        <div class="restaurant-story">The oldest surviving Udupi restaurant in Mumbai — a humble space with an extraordinary 90-year legacy of purity.</div>
+        <div class="restaurant-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+    <div class="restaurant-card reveal" style="transition-delay: 0.3s">
+      <div class="restaurant-img" data-letter="A" style="background: linear-gradient(135deg, #4A5A10, #2A3808);">
+      </div>
+      <div class="restaurant-info">
+        <div class="restaurant-name">Annapurna Sweets</div>
+        <div class="restaurant-loc">📍 Delhi, since 1956</div>
+        <div class="restaurant-story">Started by a Marwari family with a vow — to serve only sattvic food. Three generations later, that vow is unbroken.</div>
+        <div class="restaurant-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Founders & People -->
+<section class="founders-section" id="founders">
+  <div class="reveal" style="text-align: center; margin-bottom: 0.5rem;">
+    <span class="section-tag">The People</span>
+    <h2 class="section-title">Founders, Keepers<br>& <em>Believers</em></h2>
+  </div>
+  <div class="founders-grid">
+    <div class="founder-card reveal" style="transition-delay: 0.0s">
+      <div class="founder-avatar" style="background: var(--leaf);">S</div>
+      <div class="founder-name">Sundar Krishnamurthy</div>
+      <div class="founder-title">Founder · Saatvik Café</div>
+      <p class="founder-quote">"I didn't open a restaurant. I opened a sanctuary — where every ingredient carries an intention."</p>
+      <span class="founder-badge">Bengaluru Pioneer</span>
+    </div>
+    <div class="founder-card reveal" style="transition-delay: 0.12s">
+      <div class="founder-avatar" style="background: var(--accent);">M</div>
+      <div class="founder-name">Meena Agarwal</div>
+      <div class="founder-title">3rd Generation Owner · Ratan Dhaba</div>
+      <p class="founder-quote">"My grandmother made a promise to the temple before opening. I've never questioned it. That promise is our recipe."</p>
+      <span class="founder-badge">Heritage Keeper</span>
+    </div>
+    <div class="founder-card reveal" style="transition-delay: 0.24s">
+      <div class="founder-avatar" style="background: #1A4A3A;">R</div>
+      <div class="founder-name">Rajiv & Priya Shah</div>
+      <div class="founder-title">Co-founders · Prakriti Kitchen</div>
+      <p class="founder-quote">"We left our corporate jobs not to rebel — but to return. Return to what food was meant to be: clean, conscious, community."</p>
+      <span class="founder-badge">Modern Founders</span>
+    </div>
+    <div class="founder-card reveal" style="transition-delay: 0.0s">
+      <div class="founder-avatar" style="background: #3D6B20;">K</div>
+      <div class="founder-name">Kamla Devi Joshi</div>
+      <div class="founder-title">Head Chef · 40 Years at Bhagwati Bhojan</div>
+      <p class="founder-quote">"I never trained at a hotel school. I trained at my mother's side, watching her pray before lighting the stove."</p>
+      <span class="founder-badge">Kitchen Keeper</span>
+    </div>
+    <div class="founder-card reveal" style="transition-delay: 0.12s">
+      <div class="founder-avatar" style="background: #6B4A38;">P</div>
+      <div class="founder-name">Prakash Menon</div>
+      <div class="founder-title">Founder · Prana Vegan Studio, Kochi</div>
+      <p class="founder-quote">"Veg isn't a limitation. Every chef I know who truly embraces it finds more creativity, not less."</p>
+      <span class="founder-badge">New Wave</span>
+    </div>
+    <div class="founder-card reveal" style="transition-delay: 0.24s">
+      <div class="founder-avatar" style="background: #5A4A8A;">A</div>
+      <div class="founder-name">Anita Bhatt</div>
+      <div class="founder-title">Founder · Veg Circle</div>
+      <p class="founder-quote">"I started Veg Circle because I kept meeting these extraordinary people and realised no one was telling their stories. That had to change."</p>
+      <span class="founder-badge">Our Founder</span>
+    </div>
+  </div>
+</section>
+
+<!-- Pure Kitchen Keepers -->
+<div class="kitchens-section" id="kitchens">
+  <div class="kitchen-content">
+    <span class="section-tag reveal">The Pure Kitchen Initiative</span>
+    <h2 class="section-title reveal">Kitchens kept<br><em>separate</em> by choice</h2>
+    <p class="about-body reveal" style="margin-top: 1rem;">Some restaurants don't just offer a veg menu — they maintain completely separate kitchens, utensils, and supply chains. This is an act of profound commitment. We celebrate them.</p>
+    <div class="kitchen-list reveal">
+      <div class="kitchen-item">
+        <div class="kitchen-icon">🔥</div>
+        <div>
+          <div class="kitchen-item-title">Separate Gas Lines & Stoves</div>
+          <div class="kitchen-item-desc">Dedicated cooking infrastructure never shared with non-veg establishments nearby.</div>
+        </div>
+      </div>
+      <div class="kitchen-item">
+        <div class="kitchen-icon">🫙</div>
+        <div>
+          <div class="kitchen-item-title">Independent Supply Chains</div>
+          <div class="kitchen-item-desc">Vegetables sourced from certified veg-only farms and vendors, verified by our team.</div>
+        </div>
+      </div>
+      <div class="kitchen-item">
+        <div class="kitchen-icon">🙏</div>
+        <div>
+          <div class="kitchen-item-title">Cultural & Spiritual Commitment</div>
+          <div class="kitchen-item-desc">Many kitchens begin the day with prayer — food as devotion, not just sustenance.</div>
+        </div>
+      </div>
+      <div class="kitchen-item">
+        <div class="kitchen-icon">🏅</div>
+        <div>
+          <div class="kitchen-item-title">Veg Circle Verified Badge</div>
+          <div class="kitchen-item-desc">Restaurants that meet our criteria receive recognition and are featured on our platform.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="kitchen-visual reveal-right">
+    <div class="kitchen-tile tall" style="background: linear-gradient(160deg, var(--leaf-pale), var(--leaf-mid));">
+      <div class="tile-emoji">🌿</div>
+      <span class="kitchen-tile-label">Pure Zone</span>
+    </div>
+    <div class="kitchen-tile" style="background: var(--accent-pale);">
+      <div class="tile-emoji" style="font-size:2rem;">🫙</div>
+      <span class="kitchen-tile-label">Separate</span>
+    </div>
+    <div class="kitchen-tile" style="background: var(--stone-pale);">
+      <div class="tile-emoji" style="font-size:2rem;">🙏</div>
+      <span class="kitchen-tile-label">Devoted</span>
+    </div>
+  </div>
+</div>
+
+<!-- Media: Videos & Podcasts -->
+<section class="media-section" id="media">
+  <div class="reveal">
+    <span class="section-tag">Stories in Motion</span>
+    <h2 class="section-title">Videos &amp; <em>Podcasts</em></h2>
+    <div class="media-tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'video')">Videos</button>
+      <button class="tab-btn" onclick="switchTab(this, 'podcast')">Podcasts</button>
+      <button class="tab-btn" onclick="switchTab(this, 'docs')">Documentaries</button>
+    </div>
+  </div>
+  <div class="media-grid" id="mediaGrid">
+    <div class="media-card reveal" style="transition-delay:0.0s">
+      <div class="media-thumb" data-num="01">
+        <span class="media-type-badge">Video Essay</span>
+        <div class="play-btn"></div>
+        <span class="media-duration">14:22</span>
+      </div>
+      <div class="media-body">
+        <div class="media-title">The Last Thali: Inside Mumbai's oldest Gujarati kitchen</div>
+        <div class="media-meta"><span>Mar 2025</span><span class="media-meta-dot"></span><span>Shri Thaker Bhojanalay</span></div>
+      </div>
+    </div>
+    <div class="media-card reveal" style="transition-delay:0.1s">
+      <div class="media-thumb" data-num="02" style="background: linear-gradient(135deg, #1A4A3A, #0F2E24);">
+        <span class="media-type-badge">Mini Doc</span>
+        <div class="play-btn"></div>
+        <span class="media-duration">22:08</span>
+      </div>
+      <div class="media-body">
+        <div class="media-title">80 Years of Dosa: How Vidyarthi Bhavan never changed its recipe</div>
+        <div class="media-meta"><span>Feb 2025</span><span class="media-meta-dot"></span><span>Vidyarthi Bhavan</span></div>
+      </div>
+    </div>
+    <div class="media-card reveal" style="transition-delay:0.2s">
+      <div class="media-thumb" data-num="03" style="background: linear-gradient(135deg, #4A5A10, #2A3808);">
+        <span class="media-type-badge">Podcast</span>
+        <div class="play-btn"></div>
+        <span class="media-duration">48:55</span>
+      </div>
+      <div class="media-body">
+        <div class="media-title">Anita Bhatt in conversation with Meena Agarwal on legacy & food ethics</div>
+        <div class="media-meta"><span>Jan 2025</span><span class="media-meta-dot"></span><span>Ep. 34</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why We Exist (Manifesto) -->
+<section class="manifesto-section" id="manifesto">
+  <span class="section-tag reveal">Our Manifesto</span>
+  <blockquote class="manifesto-quote reveal">
+    "Every dish has a decision behind it.<br>We are here to honor that decision."
+  </blockquote>
+  <p class="manifesto-body reveal">
+    Vegetarianism in India is not a trend. It is a centuries-old conviction — rooted in Jain principles of non-violence, in Vaishnavite devotion, in Gandhian simplicity, and in a deep ecological understanding that predates modern environmentalism by millennia.<br><br>
+    Veg Circle exists to ensure that this richness is not forgotten, diluted, or oversimplified into a hashtag. We exist to tell the whole story.
+  </p>
+  <a href="#about" class="btn-primary reveal" style="display:inline-block;">Read Our Full Story</a>
+  <div class="manifesto-stats reveal">
+    <div>
+      <div class="manifesto-stat-num">200+</div>
+      <div class="manifesto-stat-label">Restaurants Documented</div>
+    </div>
+    <div>
+      <div class="manifesto-stat-num">48</div>
+      <div class="manifesto-stat-label">Video Stories</div>
+    </div>
+    <div>
+      <div class="manifesto-stat-num">34</div>
+      <div class="manifesto-stat-label">Podcast Episodes</div>
+    </div>
+    <div>
+      <div class="manifesto-stat-num">1.2M</div>
+      <div class="manifesto-stat-label">Followers Reached</div>
+    </div>
+  </div>
+</section>
+
+<!-- Social Media -->
+<section class="social-section" id="social">
+  <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto 0.5rem;">
+    <span class="section-tag">Find Us Online</span>
+    <h2 class="section-title">Join the <em>conversation</em></h2>
+  </div>
+  <div class="social-grid reveal">
+    <a class="social-card" href="#">
+      <div class="social-icon">📸</div>
+      <div class="social-name">Instagram</div>
+      <div class="social-count">820K followers</div>
+    </a>
+    <a class="social-card" href="#">
+      <div class="social-icon">▶️</div>
+      <div class="social-name">YouTube</div>
+      <div class="social-count">240K subscribers</div>
+    </a>
+    <a class="social-card" href="#">
+      <div class="social-icon">🎙️</div>
+      <div class="social-name">Spotify Podcast</div>
+      <div class="social-count">95K listeners</div>
+    </a>
+    <a class="social-card" href="#">
+      <div class="social-icon">🐦</div>
+      <div class="social-name">Twitter / X</div>
+      <div class="social-count">58K followers</div>
+    </a>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter-section" id="newsletter">
+  <div class="newsletter-inner reveal">
+    <span class="section-tag">Stay in the Circle</span>
+    <h2 class="newsletter-title">Stories delivered to<br>your <em>inbox</em></h2>
+    <p class="newsletter-desc">New restaurant features, podcast drops, kitchen keeper profiles — every two weeks. No noise, just culture.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="your@email.com">
+      <button class="newsletter-btn">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-mark"></div>
+        <span class="footer-logo-text">Veg Circle</span>
+      </div>
+      <p class="footer-tagline">Celebrating pure vegetarian food culture through storytelling, film, and community.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#restaurants">Restaurants</a></li>
+        <li><a href="#founders">People</a></li>
+        <li><a href="#kitchens">Pure Kitchens</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Media</div>
+      <ul class="footer-links">
+        <li><a href="#">Videos</a></li>
+        <li><a href="#">Podcasts</a></li>
+        <li><a href="#">Documentaries</a></li>
+        <li><a href="#">Newsletter</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">YouTube</a></li>
+        <li><a href="#">Spotify</a></li>
+        <li><a href="#">hello@vegcircle.in</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Veg Circle. Made with intention in Bengaluru.</span>
+    <div class="footer-social">
+      <a href="#">📸</a>
+      <a href="#">▶️</a>
+      <a href="#">🎙️</a>
+      <a href="#">🐦</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx + 'px'; cursor.style.top = my + 'px'; });
+function animateRing() { rx += (mx - rx) * 0.15; ry += (my - ry) * 0.15; ring.style.left = rx + 'px'; ring.style.top = ry + 'px'; requestAnimationFrame(animateRing); }
+animateRing();
+document.querySelectorAll('a, button, .service-card, .restaurant-card, .founder-card, .kitchen-item, .social-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; ring.style.opacity = '0'; cursor.style.background = 'var(--accent)'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.5'; cursor.style.background = 'var(--leaf)'; });
+});
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Media tab switch
+function switchTab(btn, type) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const grid = document.getElementById('mediaGrid');
+  const types = { video: ['Video Essay','Mini Doc','Short Film'], podcast: ['Podcast','Podcast','Live Recording'], docs: ['Documentary','Documentary','Archive'] };
+  const labels = types[type] || types.video;
+  grid.querySelectorAll('.media-type-badge').forEach((b, i) => b.textContent = labels[i] || labels[0]);
+  grid.style.opacity = '0'; grid.style.transform = 'translateY(12px)';
+  setTimeout(() => { grid.style.opacity = '1'; grid.style.transform = 'none'; grid.style.transition = 'all 0.4s'; }, 50);
+}
+
+// Newsletter
+document.querySelector('.newsletter-btn').addEventListener('click', () => {
+  const input = document.querySelector('.newsletter-input');
+  if (input.value.includes('@')) {
+    input.value = ''; 
+    document.querySelector('.newsletter-btn').textContent = 'Welcome ✓';
+    document.querySelector('.newsletter-btn').style.background = '#2D5016';
+    setTimeout(() => { document.querySelector('.newsletter-btn').textContent = 'Subscribe'; }, 3000);
+  }
+});
+
+// Smooth parallax on hero
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const hero = document.querySelector('.hero-left');
+  if (hero && scrolled < window.innerHeight) { hero.style.transform = `translateY(${scrolled * 0.15}px)`; }
+});
+</script>
+</body>
+</html>
